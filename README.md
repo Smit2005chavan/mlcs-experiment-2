@@ -1,195 +1,60 @@
-# Data Collection and Preparation for Machine Learning in Cybersecurity
+# MLCS Experiment 2 — Phishing Dataset Collection and Preparation
+
+A machine-learning-for-cybersecurity lab experiment focused on preparing and validating a dataset for **phishing website classification**. This stage concentrates on data quality, feature understanding, and readiness for model experimentation.
+
+## Objective
+
+Build a documented workflow to identify a cybersecurity classification problem, select a public dataset, inspect its quality, and prepare it for supervised machine learning.
+
+## Dataset described in this experiment
+
+- **Dataset:** Phishing Website Detector dataset (Kaggle)
+- **Samples:** 11,430
+- **Features:** 30 numerical attributes
+- **Format:** CSV
+- **Target column:** `class`
+- **Class proportions reported in the original experiment:** 53.87% phishing and 46.13% legitimate
+
+Dataset versions and preprocessing can change these figures. Refer to the included data and experiment outputs when reproducing the work.
+
+## Workflow
+
+1. Define phishing website detection as a binary classification task.
+2. Load the public dataset.
+3. Check missing values, duplicate rows, data types, outliers, and class balance.
+4. Explore relationships between selected features and the target.
+5. Consider resampling and synthetic-data options; the original experiment did not apply SMOTE because the observed class distribution was considered sufficiently balanced.
+6. Train a Random Forest validation model to check that the prepared data can support a basic supervised-learning workflow.
+
+## Reported validation
+
+The original README reports an 80/20 stratified split and **96.78% validation accuracy** for a Random Forest check, with a confusion matrix:
+
+| Measure | Reported count |
+|---|---:|
+| True negatives | 1,054 |
+| False positives | 23 |
+| False negatives | 51 |
+| True positives | 1,158 |
+
+This is a dataset-validation experiment, not evidence of production readiness. Reproduce the split and inspect the code before comparing results; ensure preprocessing is fitted only on training data and use a separate untouched test set for final evaluation.
+
+## Technology
+
+**Python** · **Pandas** · **NumPy** · **Scikit-learn** · **Google Colab** · **Kaggle**
+
+## Learning outcomes
+
+- Structured dataset selection and validation.
+- Handling missing values, duplicates, and class imbalance.
+- Understanding URL and domain-related phishing indicators.
+- Using a baseline model to validate a machine-learning data workflow.
+- Documenting evaluation assumptions and limitations.
+
+## Responsible use
+
+Use the dataset for defensive research and education. Do not use model outputs as the sole basis for blocking users or declaring a site malicious.
 
 ---
 
-## Overview
-
-This work focuses on implementing a structured workflow for collecting and preparing data for a cybersecurity machine learning problem. The selected use case is **phishing website detection**, where the goal is to prepare a high-quality dataset suitable for supervised learning.
-
-This builds upon earlier work where the problem was defined and analyzed. Here, the focus is specifically on how the data is collected, validated, and prepared before training a machine learning model.
-
----
-
-## Aim
-
-The objective was to understand and practically implement a complete data collection and preparation strategy for a cybersecurity problem. This includes:
-
-* Clearly defining the security problem
-* Identifying appropriate data sources
-* Validating and cleaning the dataset
-* Handling data quality issues
-* Ensuring ethical and bias considerations
-* Confirming dataset readiness for ML training
-
----
-
-## Problem Definition
-
-The chosen problem is **Phishing Website Detection**.
-
-* **Task Type:** Binary classification
-* **Classes:** Phishing (-1) and Legitimate (1)
-* **Target Accuracy:** ≥ 90%
-* **Real-time Requirement:** Prediction within 1 second
-* **Security Goal:** Reduce exposure to phishing attacks and credential theft
-
-The dataset used for implementation was the **Phishing Website Detector dataset from Kaggle**, which contains 11,430 samples and 30 security-related features.
-
----
-
-## Data Collection
-
-Since setting up a real-time phishing collection pipeline requires advanced infrastructure, a real-world publicly available dataset was used.
-
-**Dataset Details:**
-
-* Total samples: 11,430
-* Features: 30 numerical attributes
-* Format: CSV
-* Size: 2.67 MB
-* Label column: class
-
-The dataset includes features related to:
-
-* URL structure
-* Domain characteristics
-* SSL and HTTPS indicators
-* Web page behavior
-* Security-related attributes
-
-This dataset is widely used in phishing detection research and represents real phishing cases collected from live environments.
-
----
-
-## Data Quality Assessment
-
-To ensure the dataset is suitable for machine learning, multiple validation checks were performed:
-
-* Missing values: None found
-* Duplicate records: None found
-* Data types: All numerical (ready for ML models)
-* Outliers: Present in some columns (expected in cybersecurity data due to attack variations)
-* Class balance:
-
-  * Phishing: 53.87%
-  * Legitimate: 46.13%
-  * Balance ratio: 0.86 (well-balanced dataset)
-
-The dataset showed strong consistency and completeness, making it reliable for supervised learning.
-
----
-
-## Feature Analysis
-
-Correlation analysis was performed to understand feature relationships with the target variable.
-
-Key observations:
-
-* SSL and HTTPS-related features strongly indicate legitimate websites.
-* Features like IP address usage and URL length show strong phishing patterns.
-* All features contribute meaningfully to the classification task.
-
-This confirms that the dataset is security-relevant and well-designed for phishing detection.
-
----
-
-## Data Augmentation
-
-Since the dataset is already balanced, augmentation techniques such as SMOTE were not applied.
-
-However, the following methods were evaluated and documented for future use:
-
-* SMOTE
-* Random over-sampling
-* Random under-sampling
-* Feature perturbation
-
-Because the balance ratio is acceptable (0.86), no additional augmentation was required.
-
----
-
-## Synthetic Data Generation
-
-Synthetic data generation methods such as GANs and statistical simulation were studied.
-
-However, since:
-
-* The dataset size is sufficient (11,430 samples)
-* The class balance is good
-* Real data quality is high
-
-Synthetic generation was not necessary in this case.
-
----
-
-## Machine Learning Workflow Validation
-
-To confirm dataset readiness, a Random Forest model was trained as a validation step.
-
-* Train-test split: 80-20 (stratified)
-* Feature scaling: StandardScaler applied
-* Validation accuracy: **96.78%**
-
-Confusion Matrix:
-
-* True Negatives: 1054
-* False Positives: 23
-* False Negatives: 51
-* True Positives: 1158
-
-The achieved accuracy exceeds the defined target of 90%, confirming that the dataset is clean, balanced, and suitable for supervised learning.
-
----
-
-## Data Quality Summary
-
-* Completeness: 100%
-* No missing values
-* No duplicates
-* Balanced classes
-* Proper labeling
-* Valid feature ranges
-* Strong predictive capability
-
-Overall data validation score: **Excellent (96.78%)**
-
----
-
-## Ethical and Privacy Considerations
-
-* The dataset contains no personal or sensitive user information.
-* The data is publicly available for research purposes.
-* No privacy violations are involved.
-* Class representation is balanced, reducing bias risk.
-* The entire process is documented for transparency and reproducibility.
-
----
-
-## Tools Used
-
-* Python
-* Pandas & NumPy
-* Scikit-learn
-* Google Colab
-* Kaggle (dataset source)
-* GitHub (documentation and version control)
-
----
-
-## Learning Outcomes
-
-Through this implementation:
-
-* Understood how structured data collection works in cybersecurity ML
-* Applied systematic data validation techniques
-* Prepared a high-quality dataset for supervised learning
-* Verified dataset readiness through model validation
-* Documented the entire process professionally
-
----
-
-## Conclusion
-
-This work successfully demonstrates a complete and structured approach to data collection and preparation for a cybersecurity machine learning task. The phishing detection dataset was thoroughly validated, cleaned, and analyzed.
-
-The final validation accuracy of 96.78% confirms that the dataset meets the defined success criteria and is ready for production-level model development.
+MLCS academic experiment by [Smit Chavan](https://github.com/Smit2005chavan).
