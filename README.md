@@ -1,4 +1,6 @@
-# MLCS Experiment 2 — Phishing Dataset Collection and Preparation
+# Phishing Dataset Preparation & Validation
+
+**MLCS Experiment 02** · Machine Learning for Cyber Security
 
 A machine-learning-for-cybersecurity lab experiment focused on preparing and validating a dataset for **phishing website classification**. This stage concentrates on data quality, feature understanding, and readiness for model experimentation.
 
