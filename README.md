@@ -57,6 +57,17 @@ This is a dataset-validation experiment, not evidence of production readiness. R
 
 Use the dataset for defensive research and education. Do not use model outputs as the sole basis for blocking users or declaring a site malicious.
 
+
+## Related phishing-detection work
+
+These repositories document related parts of the phishing and malicious-URL research work. They are separate academic experiments, not a claim of one shared production pipeline or identical datasets.
+
+- [Phishing Dataset Preparation & Validation — Experiment 02](https://github.com/Smit2005chavan/mlcs-experiment-2)
+- [Phishing URL Feature Engineering & Analysis — Experiment 04](https://github.com/Smit2005chavan/mlcs-experiment-4)
+- [Phishing Detection Model Benchmark — Experiment 05](https://github.com/Smit2005chavan/mlcs-experiment-5)
+- [Malicious URL Detection Pipeline — Experiment 07](https://github.com/Smit2005chavan/mlcs-experiment-7)
+- [Phishing Website Detection — ML System Design](https://github.com/Smit2005chavan/phishing-detection-ml)
+
 ---
 
 MLCS academic experiment by [Smit Chavan](https://github.com/Smit2005chavan).
